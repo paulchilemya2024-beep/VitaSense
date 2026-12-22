@@ -4,7 +4,7 @@ An end-to-end, explainable machine learning research workspace for a
 nutritional-deficiency label dataset. Built as an educational portfolio project,
 not a clinically validated diagnostic or risk-prediction product.
 
-**Current release: v0.9 (public research edition).**
+**Current release: v1.0 development candidate (public research edition).**
 
 ## Highlights
 
@@ -78,6 +78,12 @@ flowchart LR
     F --> G[Research dashboard and metrics]
     B --> H[Independent holdout: sealed]
 ```
+
+## Advanced-model benchmark (v1.0)
+
+Run `python -m pip install -r requirements-advanced.txt` in an isolated Python 3.12 environment, then `python -B -m vitasense.benchmark` from the repository root. The benchmark compares XGBoost, CatBoost and Naive Bayes on identical nested training folds and produces aggregate metrics for review. It never scores the independent holdout. See [benchmark methodology](BENCHMARK.md).
+
+The existing v0.9 real-data metrics above remain historical until the v1.0 benchmark is executed and verified. The demo dashboard still uses a synthetic Naive Bayes artifact.
 
 ## Reproduce the real-data experiments
 
