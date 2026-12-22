@@ -1,0 +1,4 @@
+# Python 3.11–3.13 recommended for readily available wheels.
+numpy>=2.2,<3
+pandas>=2.3,<4
+scikit-learn>=1.7,<2

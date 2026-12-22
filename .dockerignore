@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!vitasense/
+!vitasense/**
+!dashboard/
+!dashboard/**
+!scripts/
+!scripts/setup_demo.py
+**/__pycache__/
