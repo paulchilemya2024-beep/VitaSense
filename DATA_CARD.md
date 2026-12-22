@@ -2,6 +2,8 @@
 
 Source filename: vitamin_deficiency_disease_dataset_20260123.csv
 
+Source: [Nudrat Abbas, Kaggle, version 1 (2026-01-23)](https://www.kaggle.com/datasets/nudratabbas/vitamin-deficiency-disease-prediction-dataset). See [dataset attribution](datasets/README.md).
+
 - Records: 4,000
 - Source columns: 34
 - Exact duplicate source rows: 0
@@ -27,7 +29,7 @@ not clinical reference values or universal validation limits.
 
 ## Risks / unresolved questions
 
-- Source license, collection method, generation procedure, and clinical labels not confirmed.
+- Indexed Kaggle metadata reports CC0; direct source license text was unavailable. Collection method, generation procedure and clinical labels remain unverified.
 - Unknown whether records represent real people or synthetic samples.
 - No longitudinal or patient identifiers supplied; repeat people or related records
   cannot be verified.
@@ -45,5 +47,4 @@ Python pipeline is tested on fixtures, and must be run on the original local CSV
 The original CSV was located at the user-supplied local path and validated by
 VitaSense on 4,000 rows. The locked partition is 3,200 training and 800 test
 rows. Actual standard-library baseline, nested symptoms-tier tuning, and
-calibration results are available in results/. The 800 test rows have not been
-scored. Unknown source provenance and clinical validity limitations remain.
+calibration results are retained privately, with aggregate metrics summarized in the README. The 800 test rows have not been scored; their membership can be reconstructed from the publicly available source and deterministic split. Unknown source provenance and clinical validity limitations remain.

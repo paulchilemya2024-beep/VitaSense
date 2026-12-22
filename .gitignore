@@ -16,3 +16,6 @@ results/
 *.pickle
 *.parquet
 .ipynb_checkpoints/
+
+# Allow only the exact public source dataset. Derived CSVs stay ignored.
+!/datasets/vitamin_deficiency_disease_dataset_20260123.csv

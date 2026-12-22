@@ -4,7 +4,7 @@ An end-to-end, explainable machine learning research workspace for a
 nutritional-deficiency label dataset. Built as an educational portfolio project,
 not a clinically validated diagnostic or risk-prediction product.
 
-**Current release: v0.9 (public source-code edition).**
+**Current release: v0.9 (public research edition).**
 
 ## Highlights
 
@@ -20,7 +20,7 @@ not a clinically validated diagnostic or risk-prediction product.
 ## Verified training-only results
 
 The original CSV comprises 4,000 records, five labels and 34 columns.
-The independent 800-row holdout remains sealed. All reported metrics below
+The independent 800-row holdout remains unevaluated; the source dataset is public, so this is an evaluation protocol rather than a confidential external benchmark. All reported metrics below
 are out-of-fold estimates on the 3,200 training rows.
 
 | Feature tier | Best fixed baseline macro F1 |
@@ -81,10 +81,10 @@ flowchart LR
 
 ## Reproduce the real-data experiments
 
-The CSV is deliberately not bundled. Supply the original file privately.
+The original Kaggle CSV is included unchanged in `datasets/`. See [dataset attribution and provenance](datasets/README.md). Only the original public source is tracked; derived splits, artifacts and detailed results remain local.
 
 ```powershell
-py -B -m vitasense --source "C:\path\to\vitamin_deficiency_disease_dataset_20260123.csv"
+py -B -m vitasense --source "datasets/vitamin_deficiency_disease_dataset_20260123.csv"
 py -B -m vitasense.baseline
 py -B -m vitasense.minority
 py -B -m vitasense.trust --tuning-report reports/minority/minority_tuning_report.json --output reports/trust_minority
@@ -105,6 +105,7 @@ holdout is intentionally not evaluated at the user's direction.
 
 ## Project layout
 
+- datasets/: original public Kaggle CSV and attribution.
 - vitasense/: validated data, modeling, evaluation, serialization and API.
 - dashboard/: offline HTML/CSS/JavaScript.
 - models/: locally generated model and protocol (ignored by Git).
@@ -117,12 +118,11 @@ holdout is intentionally not evaluated at the user's direction.
 
 ## Responsible use and release boundaries
 
-The original file was obtained from Kaggle; its exact dataset page, license and provenance have not yet been independently verified. This repository contains code and aggregate research results only, not the Kaggle CSV, trained weights, row-level reports, or private test records. Do not
-publish the dataset or model artifact until rights are confirmed. No real patient
+The original Kaggle release is bundled with attribution. Indexed dataset metadata records a CC0 public-domain dedication; direct license text was not readable from the source page during this verification. The collection and generation method is unknown; no direct identifiers are present in the schema, but anonymity and clinical validity are not established. The repository excludes learned model artifacts, derived partitions and row-level experiment reports. No real patient
 data should be entered, and predictions must not be treated as diagnoses.
 The default server is local, with no authentication or production security audit.
 The guard and monitoring are local safeguards, not production security guarantees.
 
 ## Licensing and citation
 
-The original dataset license is pending verification. No software redistribution license has been selected for this repository; publication alone does not grant reuse rights. Please request permission before redistribution.
+Dataset: Nudrat Abbas, *Vitamin Deficiency Disease Prediction Dataset*, Kaggle, version 1 (2026-01-23). [Original listing](https://www.kaggle.com/datasets/nudratabbas/vitamin-deficiency-disease-prediction-dataset). The indexed listing reports CC0: Public Domain; see `datasets/README.md` for evidence and limitations. The dataset's dedication does not apply to VitaSense software. No separate software redistribution license has been selected; please request permission before redistributing the code.
