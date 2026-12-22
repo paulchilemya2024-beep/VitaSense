@@ -35,3 +35,33 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-serving.txt
       - run: python -B -m unittest discover -s tests -v
+
+  advanced-benchmark:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install optional ML dependencies
+        run: python -m pip install -r requirements-advanced.txt
+      - name: Verify advanced integrations
+        run: python -B -m unittest discover -s tests -v
+      - name: Run matched nested benchmark (no holdout evaluation)
+        run: python -B -m vitasense.benchmark
+      - name: Publish aggregate job summary
+        run: cat reports/benchmark_v1/aggregate.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload aggregate benchmark evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitasense-v1-training-only-aggregate
+          path: |
+            reports/benchmark_v1/aggregate.json
+            reports/benchmark_v1/aggregate.md
+          if-no-files-found: error

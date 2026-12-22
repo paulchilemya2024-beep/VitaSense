@@ -1,0 +1,2 @@
+# Preserve the exact byte-level hash of the downloaded source.
+datasets/vitamin_deficiency_disease_dataset_20260123.csv -text
